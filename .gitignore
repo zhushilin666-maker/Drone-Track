@@ -5,3 +5,12 @@
 *.lst
 /STM32F407/MDK-ARM/F407_Rtos_Bench/
 /STM32F103C8T6/MDK-ARM/Gimbal_Controller/
+__pycache__/
+*.py[cod]
+*.engine
+*.onnx
+*.pt
+*.mp4
+*.avi
+*.jsonl
+*.log

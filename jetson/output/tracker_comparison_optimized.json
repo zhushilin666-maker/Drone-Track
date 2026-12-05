@@ -1,0 +1,84 @@
+{
+  "note": "固定合成轨迹，只验证这些条件下的行为和 CPU 开销，不代表实飞精度或检测帧率。",
+  "repetitions": 5,
+  "results": [
+    {
+      "scenario": "crossing_and_short_miss",
+      "tracker": "simple",
+      "frames": 61,
+      "valid_frames": 38,
+      "invalid_frames": 23,
+      "wrong_target_observations": 11,
+      "lock_id_changes": 1,
+      "update_ms": {
+        "p50": 0.2232,
+        "p95": 0.2685
+      }
+    },
+    {
+      "scenario": "crossing_and_short_miss",
+      "tracker": "bytetrack",
+      "frames": 61,
+      "valid_frames": 56,
+      "invalid_frames": 5,
+      "wrong_target_observations": 0,
+      "lock_id_changes": 0,
+      "update_ms": {
+        "p50": 1.4345,
+        "p95": 2.6629
+      }
+    },
+    {
+      "scenario": "tiny_target_variable_dt",
+      "tracker": "simple",
+      "frames": 70,
+      "valid_frames": 66,
+      "invalid_frames": 4,
+      "wrong_target_observations": 0,
+      "lock_id_changes": 0,
+      "update_ms": {
+        "p50": 0.2182,
+        "p95": 0.2415
+      }
+    },
+    {
+      "scenario": "tiny_target_variable_dt",
+      "tracker": "bytetrack",
+      "frames": 70,
+      "valid_frames": 66,
+      "invalid_frames": 4,
+      "wrong_target_observations": 0,
+      "lock_id_changes": 0,
+      "update_ms": {
+        "p50": 1.4231,
+        "p95": 2.7681
+      }
+    },
+    {
+      "scenario": "motion_reversal",
+      "tracker": "simple",
+      "frames": 70,
+      "valid_frames": 69,
+      "invalid_frames": 1,
+      "wrong_target_observations": 0,
+      "lock_id_changes": 0,
+      "update_ms": {
+        "p50": 0.2149,
+        "p95": 0.2348
+      }
+    },
+    {
+      "scenario": "motion_reversal",
+      "tracker": "bytetrack",
+      "frames": 70,
+      "valid_frames": 69,
+      "invalid_frames": 1,
+      "wrong_target_observations": 0,
+      "lock_id_changes": 0,
+      "update_ms": {
+        "p50": 1.4114,
+        "p95": 2.0286
+      }
+    }
+  ]
+}

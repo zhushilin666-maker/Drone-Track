@@ -1,0 +1,519 @@
+{
+  "samples": 30,
+  "sample_files": [
+    "0013.jpg",
+    "257.jpg",
+    "bangkok-thailand-march-21closeup-on-260nw-1051426415.jpg",
+    "estonia-tallinn-june-15-2018-260nw-1113744062.jpg",
+    "kagawa-japan-april-03-2017-260nw-615757739.jpg",
+    "krasnodar-russia-may-30-2017-260nw-1034016232.jpg",
+    "mini-drone-floating-above-rapeseed-260nw-1085479196.jpg",
+    "neg1_frame42.jpg",
+    "neg6_frame61.jpg",
+    "neg9_frame80.jpg",
+    "pic_144.jpg",
+    "pic_633.jpg",
+    "pilsen-czech-republic-january-19-260nw-560273230.jpg",
+    "sanktpetersburg-russia-march-12-2018-260nw-1044071314.jpg",
+    "udonthani-thailand-january-8-2017-260nw-573211009.jpg",
+    "video13177.jpg",
+    "video15_416.jpg",
+    "video16_460.jpg",
+    "video17_120.jpg",
+    "video17_99.jpg",
+    "video18_1421.jpg",
+    "video18_1773.jpg",
+    "video18_2206.jpg",
+    "video19_1879.jpg",
+    "video1_frame291.jpg",
+    "video2_frame400.jpg",
+    "video3_frame279.jpg",
+    "video3_frame61.jpg",
+    "video4_frame327.jpg",
+    "zrenjanin-serbia-august-2017-image-260nw-706305004.jpg"
+  ],
+  "conf": 0.25,
+  "iou": 0.45,
+  "match_iou": 0.5,
+  "image_size": [
+    480,
+    640
+  ],
+  "warmup": 10,
+  "note": "离线图片模型调用对比；召回率为固定阈值的标注匹配结果，不是 mAP 或现场跟踪精度。",
+  "models": [
+    {
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "imgsz": [
+        640,
+        640
+      ],
+      "timings": {
+        "model_call_ms": {
+          "p50": 16.156,
+          "p95": 16.792
+        },
+        "preprocess_ms": {
+          "p50": 2.219,
+          "p95": 4.195
+        },
+        "inference_ms": {
+          "p50": 12.562,
+          "p95": 12.883
+        },
+        "postprocess_ms": {
+          "p50": 1.244,
+          "p95": 1.368
+        }
+      },
+      "tp": 29,
+      "fp": 0,
+      "fn": 1,
+      "small_tp": 2,
+      "small_gt": 2,
+      "predictions": 29,
+      "reference_matched": 29,
+      "reference_total": 29,
+      "same_engine_matched": 0,
+      "same_engine_reference_total": 0,
+      "same_engine_max_confidence_difference": 0.0,
+      "precision_at_threshold": 1.0,
+      "recall_at_threshold": 0.9667,
+      "small_recall_at_threshold": 1.0,
+      "reference_iou_median": 1.0,
+      "reference_iou_min": 1.0,
+      "same_engine_iou_min": null
+    }
+  ],
+  "pipeline_results": [
+    {
+      "name": "current_0_tensorrt_simple_headless",
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "tracker": "simple",
+      "tracking_defaults": true,
+      "log": "output/bytetrack_pipeline_vectorized_current_0_tensorrt_simple_headless.jsonl",
+      "command": [
+        "/usr/bin/python3",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/dete.py",
+        "--source",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/tracker_evaluation_input.avi",
+        "--model",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/mode/7/best_fp16.engine",
+        "--no-serial",
+        "--no-display",
+        "--conf",
+        "0.25",
+        "--max-frames",
+        "180",
+        "--log",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_simple_headless.jsonl",
+        "--backend",
+        "tensorrt",
+        "--tracker",
+        "simple"
+      ],
+      "records": 150,
+      "skipped_warmup": 30,
+      "timing_window": 150,
+      "states": {
+        "TRACKING": 47,
+        "HOLD": 96,
+        "SEARCHING": 7
+      },
+      "valid_records": 47,
+      "processed_fps": 46.446,
+      "valid_observation_fps": 14.339,
+      "missing_log_records": 0,
+      "timings_ms": {
+        "capture_wait_ms": {
+          "p50": 4.313,
+          "p95": 6.875
+        },
+        "inference_ms": {
+          "p50": 16.386,
+          "p95": 17.034
+        },
+        "preprocess_ms": {
+          "p50": 2.373,
+          "p95": 3.348
+        },
+        "network_ms": {
+          "p50": 12.726,
+          "p95": 12.994
+        },
+        "postprocess_ms": {
+          "p50": 1.214,
+          "p95": 1.379
+        },
+        "result_copy_ms": {
+          "p50": 0.313,
+          "p95": 0.367
+        },
+        "tracking_ms": {
+          "p50": 0.531,
+          "p95": 0.727
+        },
+        "serial_write_ms": {
+          "p50": 0.002,
+          "p95": 0.003
+        },
+        "range_poll_ms": {
+          "p50": 0.023,
+          "p95": 0.026
+        },
+        "render_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "display_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "output_enqueue_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "loop_ms": {
+          "p50": 21.548,
+          "p95": 23.857
+        },
+        "loop_period_ms": {
+          "p50": 21.667,
+          "p95": 23.971
+        },
+        "age_ms": {
+          "p50": 17.219,
+          "p95": 18.119
+        },
+        "host_frame_interval_ms": {
+          "p50": 21.71,
+          "p95": 23.814
+        }
+      }
+    },
+    {
+      "name": "current_0_tensorrt_simple_video",
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "tracker": "simple",
+      "tracking_defaults": true,
+      "log": "output/bytetrack_pipeline_vectorized_current_0_tensorrt_simple_video.jsonl",
+      "command": [
+        "/usr/bin/python3",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/dete.py",
+        "--source",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/tracker_evaluation_input.avi",
+        "--model",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/mode/7/best_fp16.engine",
+        "--no-serial",
+        "--no-display",
+        "--conf",
+        "0.25",
+        "--max-frames",
+        "180",
+        "--log",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_simple_video.jsonl",
+        "--backend",
+        "tensorrt",
+        "--tracker",
+        "simple",
+        "--output",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_simple_video.mp4"
+      ],
+      "records": 150,
+      "skipped_warmup": 30,
+      "timing_window": 150,
+      "states": {
+        "TRACKING": 47,
+        "HOLD": 96,
+        "SEARCHING": 7
+      },
+      "valid_records": 47,
+      "processed_fps": 46.403,
+      "valid_observation_fps": 14.326,
+      "missing_log_records": 0,
+      "timings_ms": {
+        "capture_wait_ms": {
+          "p50": 4.244,
+          "p95": 6.729
+        },
+        "inference_ms": {
+          "p50": 16.271,
+          "p95": 17.137
+        },
+        "preprocess_ms": {
+          "p50": 2.417,
+          "p95": 3.163
+        },
+        "network_ms": {
+          "p50": 12.6,
+          "p95": 12.918
+        },
+        "postprocess_ms": {
+          "p50": 1.253,
+          "p95": 1.424
+        },
+        "result_copy_ms": {
+          "p50": 0.321,
+          "p95": 0.389
+        },
+        "tracking_ms": {
+          "p50": 0.544,
+          "p95": 0.752
+        },
+        "serial_write_ms": {
+          "p50": 0.002,
+          "p95": 0.003
+        },
+        "range_poll_ms": {
+          "p50": 0.024,
+          "p95": 0.027
+        },
+        "render_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "display_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "output_enqueue_ms": {
+          "p50": 0.049,
+          "p95": 0.057
+        },
+        "loop_ms": {
+          "p50": 21.413,
+          "p95": 23.589
+        },
+        "loop_period_ms": {
+          "p50": 21.543,
+          "p95": 23.686
+        },
+        "age_ms": {
+          "p50": 17.138,
+          "p95": 18.082
+        },
+        "host_frame_interval_ms": {
+          "p50": 21.589,
+          "p95": 23.744
+        }
+      }
+    },
+    {
+      "name": "current_0_tensorrt_bytetrack_headless",
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "tracker": "bytetrack",
+      "tracking_defaults": true,
+      "log": "output/bytetrack_pipeline_vectorized_current_0_tensorrt_bytetrack_headless.jsonl",
+      "command": [
+        "/usr/bin/python3",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/dete.py",
+        "--source",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/tracker_evaluation_input.avi",
+        "--model",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/mode/7/best_fp16.engine",
+        "--no-serial",
+        "--no-display",
+        "--conf",
+        "0.25",
+        "--max-frames",
+        "180",
+        "--log",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_bytetrack_headless.jsonl",
+        "--backend",
+        "tensorrt",
+        "--tracker",
+        "bytetrack"
+      ],
+      "records": 150,
+      "skipped_warmup": 30,
+      "timing_window": 150,
+      "states": {
+        "HOLD": 117,
+        "TRACKING": 24,
+        "SEARCHING": 9
+      },
+      "valid_records": 24,
+      "processed_fps": 42.989,
+      "valid_observation_fps": 6.924,
+      "missing_log_records": 0,
+      "timings_ms": {
+        "capture_wait_ms": {
+          "p50": 3.971,
+          "p95": 6.225
+        },
+        "inference_ms": {
+          "p50": 16.255,
+          "p95": 16.842
+        },
+        "preprocess_ms": {
+          "p50": 2.297,
+          "p95": 3.928
+        },
+        "network_ms": {
+          "p50": 12.591,
+          "p95": 12.873
+        },
+        "postprocess_ms": {
+          "p50": 1.149,
+          "p95": 1.362
+        },
+        "result_copy_ms": {
+          "p50": 0.315,
+          "p95": 0.384
+        },
+        "tracking_ms": {
+          "p50": 2.741,
+          "p95": 3.64
+        },
+        "serial_write_ms": {
+          "p50": 0.002,
+          "p95": 0.002
+        },
+        "range_poll_ms": {
+          "p50": 0.02,
+          "p95": 0.022
+        },
+        "render_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "display_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "output_enqueue_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "loop_ms": {
+          "p50": 23.369,
+          "p95": 25.317
+        },
+        "loop_period_ms": {
+          "p50": 23.473,
+          "p95": 25.426
+        },
+        "age_ms": {
+          "p50": 19.351,
+          "p95": 20.801
+        },
+        "host_frame_interval_ms": {
+          "p50": 23.536,
+          "p95": 25.394
+        }
+      }
+    },
+    {
+      "name": "current_0_tensorrt_bytetrack_video",
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "tracker": "bytetrack",
+      "tracking_defaults": true,
+      "log": "output/bytetrack_pipeline_vectorized_current_0_tensorrt_bytetrack_video.jsonl",
+      "command": [
+        "/usr/bin/python3",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/dete.py",
+        "--source",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/tracker_evaluation_input.avi",
+        "--model",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/mode/7/best_fp16.engine",
+        "--no-serial",
+        "--no-display",
+        "--conf",
+        "0.25",
+        "--max-frames",
+        "180",
+        "--log",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_bytetrack_video.jsonl",
+        "--backend",
+        "tensorrt",
+        "--tracker",
+        "bytetrack",
+        "--output",
+        "/home/jetson/ultralytics/ultralytics/yahboom_demo/output/bytetrack_pipeline_vectorized_current_0_tensorrt_bytetrack_video.mp4"
+      ],
+      "records": 150,
+      "skipped_warmup": 30,
+      "timing_window": 150,
+      "states": {
+        "HOLD": 117,
+        "TRACKING": 24,
+        "SEARCHING": 9
+      },
+      "valid_records": 24,
+      "processed_fps": 42.378,
+      "valid_observation_fps": 6.826,
+      "missing_log_records": 0,
+      "timings_ms": {
+        "capture_wait_ms": {
+          "p50": 3.986,
+          "p95": 6.147
+        },
+        "inference_ms": {
+          "p50": 16.355,
+          "p95": 18.076
+        },
+        "preprocess_ms": {
+          "p50": 2.378,
+          "p95": 3.708
+        },
+        "network_ms": {
+          "p50": 12.621,
+          "p95": 13.841
+        },
+        "postprocess_ms": {
+          "p50": 1.221,
+          "p95": 1.444
+        },
+        "result_copy_ms": {
+          "p50": 0.302,
+          "p95": 0.38
+        },
+        "tracking_ms": {
+          "p50": 2.687,
+          "p95": 3.77
+        },
+        "serial_write_ms": {
+          "p50": 0.002,
+          "p95": 0.002
+        },
+        "range_poll_ms": {
+          "p50": 0.021,
+          "p95": 0.024
+        },
+        "render_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "display_ms": {
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "output_enqueue_ms": {
+          "p50": 0.049,
+          "p95": 0.057
+        },
+        "loop_ms": {
+          "p50": 23.767,
+          "p95": 26.023
+        },
+        "loop_period_ms": {
+          "p50": 23.846,
+          "p95": 26.109
+        },
+        "age_ms": {
+          "p50": 19.388,
+          "p95": 21.311
+        },
+        "host_frame_interval_ms": {
+          "p50": 23.71,
+          "p95": 26.025
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "config": "/home/jetson/ultralytics/ultralytics/yahboom_demo/models/yolo11n-p2.yaml",
+  "pretrained": "/home/jetson/ultralytics/ultralytics/yahboom_demo/mode/7/best.pt",
+  "strides": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "parameters": 2666820,
+  "check_input": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "check_output": [
+    1,
+    5,
+    1360
+  ],
+  "compatible_state_entries": 297,
+  "target_state_entries": 593,
+  "expected_candidates": 34000,
+  "deployment_ready": false,
+  "trained": false,
+  "note": "仅验证结构和兼容权重加载；新增检测头尚未训练，不可用于评估识别精度。"
+}

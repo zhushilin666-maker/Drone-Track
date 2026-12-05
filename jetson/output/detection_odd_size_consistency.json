@@ -1,0 +1,218 @@
+{
+  "samples": 30,
+  "sample_files": [
+    "0013.jpg",
+    "257.jpg",
+    "bangkok-thailand-march-21closeup-on-260nw-1051426415.jpg",
+    "estonia-tallinn-june-15-2018-260nw-1113744062.jpg",
+    "kagawa-japan-april-03-2017-260nw-615757739.jpg",
+    "krasnodar-russia-may-30-2017-260nw-1034016232.jpg",
+    "mini-drone-floating-above-rapeseed-260nw-1085479196.jpg",
+    "neg1_frame42.jpg",
+    "neg6_frame61.jpg",
+    "neg9_frame80.jpg",
+    "pic_144.jpg",
+    "pic_633.jpg",
+    "pilsen-czech-republic-january-19-260nw-560273230.jpg",
+    "sanktpetersburg-russia-march-12-2018-260nw-1044071314.jpg",
+    "udonthani-thailand-january-8-2017-260nw-573211009.jpg",
+    "video13177.jpg",
+    "video15_416.jpg",
+    "video16_460.jpg",
+    "video17_120.jpg",
+    "video17_99.jpg",
+    "video18_1421.jpg",
+    "video18_1773.jpg",
+    "video18_2206.jpg",
+    "video19_1879.jpg",
+    "video1_frame291.jpg",
+    "video2_frame400.jpg",
+    "video3_frame279.jpg",
+    "video3_frame61.jpg",
+    "video4_frame327.jpg",
+    "zrenjanin-serbia-august-2017-image-260nw-706305004.jpg"
+  ],
+  "conf": 0.25,
+  "iou": 0.45,
+  "match_iou": 0.5,
+  "image_size": [
+    481,
+    643
+  ],
+  "warmup": 5,
+  "note": "离线图片模型调用对比；召回率为固定阈值的标注匹配结果，不是 mAP 或现场跟踪精度。",
+  "models": [
+    {
+      "model": "mode/7/best_fp16.engine",
+      "backend": "ultralytics",
+      "imgsz": [
+        640,
+        640
+      ],
+      "timings": {
+        "model_call_ms": {
+          "p50": 30.986,
+          "p95": 32.767
+        },
+        "preprocess_ms": {
+          "p50": 10.045,
+          "p95": 10.86
+        },
+        "inference_ms": {
+          "p50": 12.794,
+          "p95": 14.252
+        },
+        "postprocess_ms": {
+          "p50": 7.559,
+          "p95": 8.614
+        }
+      },
+      "tp": 29,
+      "fp": 0,
+      "fn": 1,
+      "small_tp": 2,
+      "small_gt": 2,
+      "predictions": 29,
+      "reference_matched": 29,
+      "reference_total": 29,
+      "same_engine_matched": 29,
+      "same_engine_reference_total": 29,
+      "same_engine_max_confidence_difference": 0.0,
+      "precision_at_threshold": 1.0,
+      "recall_at_threshold": 0.9667,
+      "small_recall_at_threshold": 1.0,
+      "reference_iou_median": 1.0,
+      "reference_iou_min": 1.0,
+      "same_engine_iou_min": 1.0
+    },
+    {
+      "model": "mode/7/best_480x640_fp16.engine",
+      "backend": "ultralytics",
+      "imgsz": [
+        480,
+        640
+      ],
+      "timings": {
+        "model_call_ms": {
+          "p50": 28.794,
+          "p95": 30.819
+        },
+        "preprocess_ms": {
+          "p50": 8.894,
+          "p95": 10.102
+        },
+        "inference_ms": {
+          "p50": 10.791,
+          "p95": 12.798
+        },
+        "postprocess_ms": {
+          "p50": 7.45,
+          "p95": 8.952
+        }
+      },
+      "tp": 28,
+      "fp": 1,
+      "fn": 2,
+      "small_tp": 1,
+      "small_gt": 2,
+      "predictions": 29,
+      "reference_matched": 29,
+      "reference_total": 29,
+      "same_engine_matched": 29,
+      "same_engine_reference_total": 29,
+      "same_engine_max_confidence_difference": 0.0,
+      "precision_at_threshold": 0.9655,
+      "recall_at_threshold": 0.9333,
+      "small_recall_at_threshold": 0.5,
+      "reference_iou_median": 0.9595,
+      "reference_iou_min": 0.918312,
+      "same_engine_iou_min": 1.0
+    },
+    {
+      "model": "mode/7/best_fp16.engine",
+      "backend": "tensorrt",
+      "imgsz": [
+        640,
+        640
+      ],
+      "timings": {
+        "model_call_ms": {
+          "p50": 23.219,
+          "p95": 24.681
+        },
+        "preprocess_ms": {
+          "p50": 8.455,
+          "p95": 9.919
+        },
+        "inference_ms": {
+          "p50": 13.738,
+          "p95": 13.894
+        },
+        "postprocess_ms": {
+          "p50": 1.217,
+          "p95": 1.388
+        }
+      },
+      "tp": 29,
+      "fp": 0,
+      "fn": 1,
+      "small_tp": 2,
+      "small_gt": 2,
+      "predictions": 29,
+      "reference_matched": 29,
+      "reference_total": 29,
+      "same_engine_matched": 29,
+      "same_engine_reference_total": 29,
+      "same_engine_max_confidence_difference": 0.0,
+      "precision_at_threshold": 1.0,
+      "recall_at_threshold": 0.9667,
+      "small_recall_at_threshold": 1.0,
+      "reference_iou_median": 1.0,
+      "reference_iou_min": 0.999995,
+      "same_engine_iou_min": 0.999995
+    },
+    {
+      "model": "mode/7/best_480x640_fp16.engine",
+      "backend": "tensorrt",
+      "imgsz": [
+        480,
+        640
+      ],
+      "timings": {
+        "model_call_ms": {
+          "p50": 19.665,
+          "p95": 21.707
+        },
+        "preprocess_ms": {
+          "p50": 7.585,
+          "p95": 8.056
+        },
+        "inference_ms": {
+          "p50": 10.458,
+          "p95": 12.298
+        },
+        "postprocess_ms": {
+          "p50": 1.063,
+          "p95": 1.255
+        }
+      },
+      "tp": 28,
+      "fp": 1,
+      "fn": 2,
+      "small_tp": 1,
+      "small_gt": 2,
+      "predictions": 29,
+      "reference_matched": 29,
+      "reference_total": 29,
+      "same_engine_matched": 29,
+      "same_engine_reference_total": 29,
+      "same_engine_max_confidence_difference": 0.0,
+      "precision_at_threshold": 0.9655,
+      "recall_at_threshold": 0.9333,
+      "small_recall_at_threshold": 0.5,
+      "reference_iou_median": 0.9595,
+      "reference_iou_min": 0.918312,
+      "same_engine_iou_min": 0.999996
+    }
+  ]
+}
